@@ -1,0 +1,66 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import { RootStackParamList } from './types';
+import Header from '@/sections/Header';
+import { useUserStore } from '@/store/userStore';
+
+import HomeScreen from '@/screens/HomeScreen';
+import ProductDetail from '@/sections/ProductDetail';
+import CartScreen from '@/screens/CartScreen';
+import CheckoutScreen from '@/screens/CheckoutScreen';
+import PaymentScreen from '@/screens/PaymentScreen';
+import SuccessScreen from '@/screens/SuccessScreen';
+import LoginScreen from '@/screens/Loginscreen';
+import RegisterScreen from '@/screens/RegisterScreen';
+import OrderTrackingScreen from '@/screens/Ordertrackingscreen';
+import UserProfileSetupScreen from '@/screens/UserProfileSetupScreen';
+import BulkOrderScreen from '@/screens/BulkOrderScreen';
+import InvoiceScreen from '@/screens/InvoiceScreen';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+export default function AppNavigator() {
+  const user = useUserStore(state => state.user);
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={{
+          header: () => <Header />,
+        }}
+      >
+        <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="ProductDetail" component={ProductDetail} />
+        <Stack.Screen name="Cart" component={CartScreen} />
+        <Stack.Screen name="Checkout" component={CheckoutScreen} />
+        <Stack.Screen name="Payment" component={PaymentScreen} />
+        <Stack.Screen name="Success" component={SuccessScreen} />
+        <Stack.Screen name="OrderTracking" component={OrderTrackingScreen} />
+        <Stack.Screen name="BulkOrder" component={BulkOrderScreen} />
+        <Stack.Screen
+          name="InvoiceScreen"
+          component={InvoiceScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Login"
+          component={LoginScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="Register"
+          component={RegisterScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="UserProfileSetup"
+          component={UserProfileSetupScreen}
+          options={{ headerShown: false }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
